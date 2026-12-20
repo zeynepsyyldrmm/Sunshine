@@ -1,10 +1,12 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
+import { isValidStreamResolution } from '../../stream_resolution.js'
 const props = defineProps({
   platform: String,
   config: Object,
 })
 const config = ref(props.config)
+const maxStreamResolutionValid = computed(() => isValidStreamResolution(config.value.max_stream_resolution))
 </script>
 
 <template>
@@ -18,7 +20,10 @@ const config = ref(props.config)
   <!--max_stream_resolution-->
   <div class="mb-3">
     <label for="max_stream_resolution" class="form-label">{{ $t("config.max_stream_resolution") }}</label>
-    <input type="text" class="form-control" id="max_stream_resolution" placeholder="2560x1440" v-model="config.max_stream_resolution" />
+    <input type="text" class="form-control" id="max_stream_resolution" placeholder="2560x1440"
+           :class="{ 'is-invalid': !maxStreamResolutionValid }" :aria-invalid="!maxStreamResolutionValid"
+           v-model="config.max_stream_resolution" />
+    <div class="invalid-feedback">{{ $t("config.max_stream_resolution_invalid") }}</div>
     <div class="form-text">{{ $t("config.max_stream_resolution_desc") }}</div>
   </div>
 
